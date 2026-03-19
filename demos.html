@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forgeworks — Work Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; font-family: 'Space Grotesk', sans-serif; overflow: hidden; height: 100vh; }
+
+    /* ── Switcher Bar ── */
+    #switcher {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      background: #0a0a0a;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 0;
+      height: 52px;
+      overflow-x: auto;
+    }
+    #switcher a {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 22px;
+      height: 100%;
+      color: #666;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+    }
+    #switcher a:hover { color: #fff; background: rgba(255,255,255,0.03); }
+    #switcher a.active { color: #fff; background: rgba(255,255,255,0.05); border-bottom: 2px solid currentColor; }
+    #switcher a[data-site="1"].active { color: #f97316; }
+    #switcher a[data-site="2"].active { color: #22c55e; }
+    #switcher a[data-site="3"].active { color: #a855f7; }
+    #switcher a[data-site="4"].active { color: #ec4899; }
+    #switcher a[data-site="5"].active { color: #eab308; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    #switcher a[data-site="1"] .dot { background: #f97316; }
+    #switcher a[data-site="2"] .dot { background: #22c55e; }
+    #switcher a[data-site="3"] .dot { background: #a855f7; }
+    #switcher a[data-site="4"] .dot { background: #ec4899; }
+    #switcher a[data-site="5"] .dot { background: #eab308; }
+    .back-link {
+      margin-left: auto;
+      padding: 0 24px;
+      color: #444 !important;
+      font-size: 11px !important;
+    }
+    .back-link:hover { color: #fff !important; }
+
+    /* ── Demo Pages ── */
+    .demo { display: none; position: fixed; top: 52px; left: 0; right: 0; bottom: 0; overflow-y: auto; }
+    .no-bar .demo { top: 0; }
+    .demo.active { display: block; }
+
+    /* ═══════════════════════════════════════════
+       SITE 1 — AROMA CAFE (Warm amber/brown)
+    ═══════════════════════════════════════════ */
+    #site1 { background: #1a1008; font-family: 'DM Sans', sans-serif; color: #f5e6c8; }
+    .s1-nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 60px;
+      background: rgba(26,16,8,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(249,115,22,0.15);
+    }
+    .s1-logo { font-family: 'Playfair Display', serif; font-size: 26px; color: #f97316; letter-spacing: 1px; }
+    .s1-nav ul { list-style: none; display: flex; gap: 32px; }
+    .s1-nav a { color: #a88060; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .s1-nav a:hover { color: #f97316; }
+    .s1-cta-btn { background: #f97316; color: #fff; padding: 10px 24px; border-radius: 30px; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .s1-hero {
+      padding: 120px 60px 80px;
+      display: flex; align-items: center; justify-content: space-between; gap: 60px;
+      min-height: 90vh;
+    }
+    .s1-hero-left { max-width: 580px; }
+    .s1-badge {
+      display: inline-block; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.3);
+      color: #f97316; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px; margin-bottom: 24px;
+    }
+    .s1-h1 { font-family: 'Playfair Display', serif; font-size: clamp(52px, 7vw, 88px); line-height: 1.05; color: #f5e6c8; margin-bottom: 24px; }
+    .s1-h1 em { color: #f97316; font-style: italic; }
+    .s1-sub { font-size: 17px; color: #a88060; line-height: 1.7; margin-bottom: 40px; max-width: 440px; }
+    .s1-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .s1-btn { background: #f97316; color: #fff; padding: 16px 36px; border-radius: 30px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+    .s1-btn:hover { background: #ea6c0a; transform: translateY(-2px); }
+    .s1-btn-ghost { border: 1px solid rgba(249,115,22,0.4); color: #f97316; padding: 16px 36px; border-radius: 30px; font-weight: 600; font-size: 15px; text-decoration: none; transition: border-color 0.2s; }
+    .s1-hero-right {
+      background: rgba(249,115,22,0.06); border: 1px solid rgba(249,115,22,0.15); border-radius: 20px;
+      padding: 60px 40px; text-align: center; min-width: 280px; flex-shrink: 0;
+    }
+    .s1-hero-emoji { font-size: 80px; margin-bottom: 20px; }
+    .s1-hero-right h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: #f97316; margin-bottom: 8px; }
+    .s1-hero-right p { color: #a88060; font-size: 14px; }
+    .s1-menu { background: #120c04; padding: 80px 60px; }
+    .s1-menu-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #f97316; margin-bottom: 12px; }
+    .s1-menu h2 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 56px); margin-bottom: 48px; }
+    .s1-menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .s1-item { background: rgba(249,115,22,0.05); border: 1px solid rgba(249,115,22,0.12); border-radius: 12px; padding: 28px 24px; transition: transform 0.2s, border-color 0.2s; }
+    .s1-item:hover { transform: translateY(-4px); border-color: rgba(249,115,22,0.3); }
+    .s1-item-icon { font-size: 32px; margin-bottom: 14px; }
+    .s1-item h4 { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: #f5e6c8; }
+    .s1-item p { font-size: 13px; color: #a88060; line-height: 1.6; margin-bottom: 12px; }
+    .s1-price { font-size: 20px; font-weight: 700; color: #f97316; }
+    .s1-footer { background: #0e0803; padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(249,115,22,0.1); flex-wrap: wrap; gap: 16px; }
+    .s1-footer-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: #f97316; }
+    .s1-footer p { color: #6b4f35; font-size: 13px; }
+
+    /* ═══════════════════════════════════════════
+       SITE 2 — IRONEDGE GYM (Dark + neon green)
+    ═══════════════════════════════════════════ */
+    #site2 { background: #050505; font-family: 'Inter', sans-serif; color: #fff; }
+    .s2-nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 60px;
+      background: rgba(5,5,5,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(34,197,94,0.15);
+    }
+    .s2-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 3px; }
+    .s2-logo span { color: #22c55e; }
+    .s2-nav ul { list-style: none; display: flex; gap: 32px; }
+    .s2-nav a { color: #666; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .s2-nav a:hover { color: #22c55e; }
+    .s2-cta-btn { background: #22c55e; color: #000; padding: 10px 24px; border-radius: 4px; font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
+    .s2-hero { padding: 100px 60px 80px; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .s2-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(34,197,94,0.06) 0%, transparent 60%); pointer-events: none; }
+    .s2-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: #22c55e; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 7px 14px; border-radius: 2px; margin-bottom: 28px; width: fit-content; }
+    .s2-h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(72px, 12vw, 160px); line-height: 0.9; letter-spacing: 2px; margin-bottom: 28px; }
+    .s2-h1 .green { color: #22c55e; }
+    .s2-h1 .outline { -webkit-text-stroke: 1px rgba(255,255,255,0.3); color: transparent; }
+    .s2-sub { font-size: 16px; color: #666; max-width: 440px; line-height: 1.7; margin-bottom: 44px; }
+    .s2-btns { display: flex; gap: 16px; }
+    .s2-btn { background: #22c55e; color: #000; padding: 16px 40px; border-radius: 4px; font-weight: 800; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .s2-btn:hover { background: #16a34a; transform: translateY(-2px); }
+    .s2-btn-ghost { border: 1px solid #333; color: #fff; padding: 16px 40px; border-radius: 4px; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; }
+    .s2-btn-ghost:hover { border-color: #22c55e; color: #22c55e; }
+    .s2-stats { margin-top: 72px; display: flex; gap: 60px; flex-wrap: wrap; }
+    .s2-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: #22c55e; line-height: 1; }
+    .s2-stat-label { font-size: 12px; color: #555; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+    .s2-plans { background: #0a0a0a; padding: 80px 60px; }
+    .s2-plans-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #22c55e; margin-bottom: 12px; }
+    .s2-plans h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 60px); letter-spacing: 2px; margin-bottom: 48px; }
+    .s2-plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; }
+    .s2-plan { background: #111; padding: 40px 32px; border: 1px solid #1a1a1a; position: relative; transition: border-color 0.2s; }
+    .s2-plan:hover { border-color: rgba(34,197,94,0.3); }
+    .s2-plan.featured { border-color: #22c55e; }
+    .s2-plan-badge { position: absolute; top: -1px; right: 24px; background: #22c55e; color: #000; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px; }
+    .s2-plan-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; margin-bottom: 8px; }
+    .s2-plan-price { font-size: 40px; font-weight: 900; color: #22c55e; margin-bottom: 4px; }
+    .s2-plan-price span { font-size: 16px; color: #555; font-weight: 400; }
+    .s2-plan-desc { font-size: 13px; color: #555; margin-bottom: 28px; line-height: 1.6; }
+    .s2-plan ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .s2-plan li { font-size: 13px; color: #888; display: flex; gap: 10px; align-items: flex-start; }
+    .s2-plan li::before { content: '✓'; color: #22c55e; font-weight: 700; flex-shrink: 0; }
+    .s2-join { background: #22c55e; color: #000; border: none; padding: 14px 28px; width: 100%; font-weight: 800; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+    .s2-join:hover { background: #16a34a; }
+    .s2-footer { background: #030303; padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #111; flex-wrap: wrap; gap: 16px; }
+    .s2-footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; }
+    .s2-footer-logo span { color: #22c55e; }
+    .s2-footer p { color: #333; font-size: 12px; }
+
+    /* ═══════════════════════════════════════════
+       SITE 3 — NEXORA SAAS (Purple/indigo tech)
+    ═══════════════════════════════════════════ */
+    #site3 { background: #06050f; font-family: 'Inter', sans-serif; color: #e2e0ff; }
+    .s3-nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(6,5,15,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(168,85,247,0.15);
+    }
+    .s3-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+    .s3-logo span { background: linear-gradient(135deg, #a855f7, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .s3-nav ul { list-style: none; display: flex; gap: 28px; }
+    .s3-nav a { color: #6b7280; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .s3-nav a:hover { color: #e2e0ff; }
+    .s3-cta-btn { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; padding: 10px 22px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .s3-hero { padding: 120px 60px 80px; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; }
+    .s3-hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -60%); pointer-events: none; }
+    .s3-chip { display: inline-flex; align-items: center; gap: 8px; background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: #c084fc; font-size: 12px; font-weight: 600; padding: 6px 16px; border-radius: 20px; margin-bottom: 32px; }
+    .s3-chip-dot { width: 6px; height: 6px; background: #a855f7; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .s3-h1 { font-size: clamp(48px, 7vw, 88px); font-weight: 900; line-height: 1.05; letter-spacing: -2px; max-width: 900px; margin-bottom: 24px; }
+    .s3-h1 .grad { background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .s3-sub { font-size: 18px; color: #6b7280; max-width: 520px; line-height: 1.7; margin-bottom: 48px; }
+    .s3-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .s3-btn { background: linear-gradient(135deg, #a855f7, #6366f1); color: #fff; padding: 16px 40px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; transition: opacity 0.2s, transform 0.15s; }
+    .s3-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .s3-btn-ghost { border: 1px solid rgba(168,85,247,0.3); color: #c084fc; padding: 16px 40px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; transition: border-color 0.2s; }
+    .s3-btn-ghost:hover { border-color: rgba(168,85,247,0.6); }
+    .s3-features { background: #08060f; padding: 80px 60px; }
+    .s3-features-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #a855f7; margin-bottom: 12px; text-align: center; }
+    .s3-features h2 { font-size: clamp(32px, 4vw, 52px); font-weight: 900; letter-spacing: -1px; margin-bottom: 60px; text-align: center; }
+    .s3-feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .s3-feat { background: rgba(168,85,247,0.04); border: 1px solid rgba(168,85,247,0.12); border-radius: 16px; padding: 32px 28px; transition: border-color 0.2s, transform 0.2s; }
+    .s3-feat:hover { border-color: rgba(168,85,247,0.3); transform: translateY(-4px); }
+    .s3-feat-icon { width: 44px; height: 44px; background: rgba(168,85,247,0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 18px; }
+    .s3-feat h4 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: #e2e0ff; }
+    .s3-feat p { font-size: 14px; color: #6b7280; line-height: 1.7; }
+    .s3-footer { background: #040309; padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(168,85,247,0.1); flex-wrap: wrap; gap: 16px; }
+    .s3-footer-logo { font-size: 18px; font-weight: 800; }
+    .s3-footer-logo span { background: linear-gradient(135deg, #a855f7, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .s3-footer p { color: #374151; font-size: 13px; }
+
+    /* ═══════════════════════════════════════════
+       SITE 4 — LUMIÈRE BOUTIQUE (Pink/minimal fashion)
+    ═══════════════════════════════════════════ */
+    #site4 { background: #fdf8f8; font-family: 'DM Sans', sans-serif; color: #1a0a0a; }
+    .s4-nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 60px;
+      background: rgba(253,248,248,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(236,72,153,0.1);
+    }
+    .s4-logo { font-family: 'Playfair Display', serif; font-size: 22px; letter-spacing: 3px; text-transform: uppercase; color: #1a0a0a; }
+    .s4-logo span { color: #ec4899; }
+    .s4-nav ul { list-style: none; display: flex; gap: 36px; }
+    .s4-nav a { color: #9ca3af; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .s4-nav a:hover { color: #1a0a0a; }
+    .s4-cta-btn { background: #1a0a0a; color: #fdf8f8; padding: 10px 24px; border-radius: 2px; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+    .s4-hero { padding: 80px 60px; min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .s4-hero-left {}
+    .s4-season { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: #ec4899; margin-bottom: 20px; }
+    .s4-h1 { font-family: 'Playfair Display', serif; font-size: clamp(48px, 6vw, 80px); line-height: 1.1; margin-bottom: 24px; color: #1a0a0a; }
+    .s4-h1 em { color: #ec4899; font-style: italic; }
+    .s4-sub { font-size: 16px; color: #6b7280; line-height: 1.8; max-width: 400px; margin-bottom: 44px; }
+    .s4-btns { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .s4-btn { background: #ec4899; color: #fff; padding: 16px 40px; border-radius: 2px; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .s4-btn:hover { background: #db2777; transform: translateY(-2px); }
+    .s4-btn-ghost { color: #1a0a0a; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid #1a0a0a; padding-bottom: 2px; }
+    .s4-hero-right { display: flex; flex-direction: column; gap: 20px; }
+    .s4-img-main { background: linear-gradient(135deg, #fce7f3, #fdf2f8); border-radius: 8px; height: 360px; display: flex; align-items: center; justify-content: center; font-size: 80px; border: 1px solid rgba(236,72,153,0.15); }
+    .s4-img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .s4-img-sm { background: linear-gradient(135deg, #fdf2f8, #fce7f3); border-radius: 8px; height: 140px; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 1px solid rgba(236,72,153,0.15); }
+    .s4-collection { background: #fff; padding: 80px 60px; }
+    .s4-coll-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ec4899; margin-bottom: 12px; }
+    .s4-coll h2 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 52px); margin-bottom: 48px; color: #1a0a0a; }
+    .s4-coll-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .s4-product { cursor: pointer; }
+    .s4-product-img { background: linear-gradient(135deg, #fce7f3, #f0abfc); border-radius: 8px; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 56px; margin-bottom: 16px; transition: transform 0.3s; }
+    .s4-product:hover .s4-product-img { transform: scale(1.02); }
+    .s4-product-name { font-size: 16px; font-weight: 700; color: #1a0a0a; margin-bottom: 4px; }
+    .s4-product-cat { font-size: 12px; color: #9ca3af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .s4-product-price { font-size: 18px; font-weight: 700; color: #ec4899; }
+    .s4-footer { background: #1a0a0a; padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .s4-footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; color: #fdf8f8; }
+    .s4-footer-logo span { color: #ec4899; }
+    .s4-footer p { color: #4b5563; font-size: 13px; }
+
+    /* ═══════════════════════════════════════════
+       SITE 5 — PRESTIGE REALTY (Navy + gold)
+    ═══════════════════════════════════════════ */
+    #site5 { background: #030b18; font-family: 'DM Sans', sans-serif; color: #e8dcc8; }
+    .s5-nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 60px;
+      background: rgba(3,11,24,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(234,179,8,0.15);
+    }
+    .s5-logo { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; }
+    .s5-logo span { color: #eab308; }
+    .s5-nav ul { list-style: none; display: flex; gap: 32px; }
+    .s5-nav a { color: #64748b; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+    .s5-nav a:hover { color: #eab308; }
+    .s5-cta-btn { background: #eab308; color: #030b18; padding: 10px 22px; border-radius: 2px; font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; }
+    .s5-hero { padding: 120px 60px 80px; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+    .s5-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 50%, rgba(234,179,8,0.05) 0%, transparent 60%); pointer-events: none; }
+    .s5-tag { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(234,179,8,0.3); color: #eab308; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; margin-bottom: 28px; width: fit-content; }
+    .s5-h1 { font-family: 'Playfair Display', serif; font-size: clamp(52px, 8vw, 100px); line-height: 1; margin-bottom: 24px; max-width: 800px; }
+    .s5-h1 em { color: #eab308; font-style: italic; }
+    .s5-sub { font-size: 17px; color: #64748b; max-width: 480px; line-height: 1.7; margin-bottom: 44px; }
+    .s5-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .s5-btn { background: #eab308; color: #030b18; padding: 16px 40px; border-radius: 2px; font-weight: 800; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+    .s5-btn:hover { background: #ca8a04; transform: translateY(-2px); }
+    .s5-btn-ghost { border: 1px solid rgba(234,179,8,0.3); color: #eab308; padding: 16px 40px; border-radius: 2px; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; }
+    .s5-btn-ghost:hover { border-color: rgba(234,179,8,0.6); }
+    .s5-stats { margin-top: 80px; display: flex; gap: 60px; flex-wrap: wrap; padding-top: 48px; border-top: 1px solid rgba(234,179,8,0.1); }
+    .s5-stat-num { font-family: 'Playfair Display', serif; font-size: 48px; color: #eab308; line-height: 1; }
+    .s5-stat-label { font-size: 12px; color: #475569; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; }
+    .s5-listings { background: #040d1e; padding: 80px 60px; }
+    .s5-list-tag { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #eab308; margin-bottom: 12px; }
+    .s5-listings h2 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 4vw, 56px); margin-bottom: 48px; }
+    .s5-list-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .s5-listing { background: rgba(234,179,8,0.03); border: 1px solid rgba(234,179,8,0.1); border-radius: 4px; overflow: hidden; transition: border-color 0.2s, transform 0.2s; }
+    .s5-listing:hover { border-color: rgba(234,179,8,0.3); transform: translateY(-4px); }
+    .s5-listing-img { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 60px; background: rgba(234,179,8,0.05); border-bottom: 1px solid rgba(234,179,8,0.1); }
+    .s5-listing-body { padding: 24px; }
+    .s5-listing-price { font-size: 22px; font-weight: 700; color: #eab308; margin-bottom: 6px; }
+    .s5-listing-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .s5-listing-loc { font-size: 13px; color: #64748b; margin-bottom: 16px; }
+    .s5-listing-specs { display: flex; gap: 16px; }
+    .s5-spec { font-size: 12px; color: #475569; }
+    .s5-spec span { color: #e8dcc8; font-weight: 700; margin-right: 4px; }
+    .s5-footer { background: #020810; padding: 40px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(234,179,8,0.1); flex-wrap: wrap; gap: 16px; }
+    .s5-footer-logo { font-family: 'Playfair Display', serif; font-size: 18px; letter-spacing: 3px; text-transform: uppercase; }
+    .s5-footer-logo span { color: #eab308; }
+    .s5-footer p { color: #1e293b; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+<!-- Switcher -->
+<div id="switcher">
+  <a href="#" class="active" data-site="1" onclick="show(1,this)"><span class="dot"></span>Aroma Cafe</a>
+  <a href="#" data-site="2" onclick="show(2,this)"><span class="dot"></span>IronEdge Gym</a>
+  <a href="#" data-site="3" onclick="show(3,this)"><span class="dot"></span>Nexora SaaS</a>
+  <a href="#" data-site="4" onclick="show(4,this)"><span class="dot"></span>Lumière Boutique</a>
+  <a href="#" data-site="5" onclick="show(5,this)"><span class="dot"></span>Prestige Realty</a>
+  <a href="index.html" class="back-link">← Back to Forgeworks</a>
+</div>
+
+<!-- ═══ SITE 1: AROMA CAFE ═══ -->
+<div class="demo active" id="site1">
+  <nav class="s1-nav">
+    <div class="s1-logo">Aroma</div>
+    <ul>
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <a href="#" class="s1-cta-btn">Reserve a Table</a>
+  </nav>
+
+  <div class="s1-hero">
+    <div class="s1-hero-left">
+      <div class="s1-badge">☕ Est. 2019 · Delhi NCR</div>
+      <h1 class="s1-h1">Where Every<br>Cup Tells a<br><em>Story.</em></h1>
+      <p class="s1-sub">Specialty coffee, artisan food, and a space that feels like home. From the first sip to the last bite — crafted with care.</p>
+      <div class="s1-btns">
+        <a href="#" class="s1-btn">View Menu</a>
+        <a href="#" class="s1-btn-ghost">Reserve a Table</a>
+      </div>
+    </div>
+    <div class="s1-hero-right">
+      <div class="s1-hero-emoji">☕</div>
+      <h3>Today's Special</h3>
+      <p>Hazelnut Cold Brew<br>with oat milk foam</p>
+    </div>
+  </div>
+
+  <div class="s1-menu">
+    <div class="s1-menu-tag">Our Menu</div>
+    <h2>Crafted With Intention</h2>
+    <div class="s1-menu-grid">
+      <div class="s1-item"><div class="s1-item-icon">☕</div><h4>Signature Espresso</h4><p>Rich single-origin espresso with notes of dark chocolate and citrus.</p><div class="s1-price">₹180</div></div>
+      <div class="s1-item"><div class="s1-item-icon">🍵</div><h4>Matcha Latte</h4><p>Ceremonial grade matcha, steamed oat milk, touch of honey.</p><div class="s1-price">₹220</div></div>
+      <div class="s1-item"><div class="s1-item-icon">🥐</div><h4>Butter Croissant</h4><p>Freshly baked every morning. Flaky, golden, perfect with a coffee.</p><div class="s1-price">₹140</div></div>
+      <div class="s1-item"><div class="s1-item-icon">🍰</div><h4>Burnt Basque Cake</h4><p>Creamy center, caramelized top. Our most requested dessert.</p><div class="s1-price">₹260</div></div>
+    </div>
+  </div>
+
+  <footer class="s1-footer">
+    <div class="s1-footer-logo">Aroma</div>
+    <p>Sector 18, Noida · Open daily 8am–10pm</p>
+    <p>© 2026 Aroma Cafe</p>
+  </footer>
+</div>
+
+<!-- ═══ SITE 2: IRONEDGE GYM ═══ -->
+<div class="demo" id="site2">
+  <nav class="s2-nav">
+    <div class="s2-logo">IRON<span>EDGE</span></div>
+    <ul>
+      <li><a href="#">Training</a></li>
+      <li><a href="#">Plans</a></li>
+      <li><a href="#">Coaches</a></li>
+      <li><a href="#">Schedule</a></li>
+    </ul>
+    <a href="#" class="s2-cta-btn">Join Now</a>
+  </nav>
+
+  <div class="s2-hero">
+    <div class="s2-tag"><span>🔥</span> New Batch Starting April 1</div>
+    <div class="s2-h1">
+      <div>PUSH</div>
+      <div class="green">YOUR</div>
+      <div class="outline">LIMITS.</div>
+    </div>
+    <p class="s2-sub">Elite strength & conditioning. Expert coaches. A community that shows up every single day. No excuses — just results.</p>
+    <div class="s2-btns">
+      <a href="#" class="s2-btn">Start Free Trial</a>
+      <a href="#" class="s2-btn-ghost">View Programs</a>
+    </div>
+    <div class="s2-stats">
+      <div><div class="s2-stat-num">2,400+</div><div class="s2-stat-label">Active Members</div></div>
+      <div><div class="s2-stat-num">18</div><div class="s2-stat-label">Expert Coaches</div></div>
+      <div><div class="s2-stat-num">5AM</div><div class="s2-stat-label">First Class Daily</div></div>
+      <div><div class="s2-stat-num">6yr</div><div class="s2-stat-label">In the Game</div></div>
+    </div>
+  </div>
+
+  <div class="s2-plans">
+    <div class="s2-plans-tag">Membership</div>
+    <h2>PICK YOUR PLAN</h2>
+    <div class="s2-plans-grid">
+      <div class="s2-plan">
+        <div class="s2-plan-name">STARTER</div>
+        <div class="s2-plan-price">₹1,499<span>/mo</span></div>
+        <div class="s2-plan-desc">Perfect for getting started. Access to the floor and group classes.</div>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>3 group classes/week</li>
+          <li>Locker room access</li>
+          <li>Basic diet plan</li>
+        </ul>
+        <button class="s2-join">Get Started</button>
+      </div>
+      <div class="s2-plan featured">
+        <div class="s2-plan-badge">Most Popular</div>
+        <div class="s2-plan-name">PRO</div>
+        <div class="s2-plan-price">₹2,999<span>/mo</span></div>
+        <div class="s2-plan-desc">Everything you need to train seriously and see real results fast.</div>
+        <ul>
+          <li>Unlimited classes</li>
+          <li>1 PT session/week</li>
+          <li>Custom meal plan</li>
+          <li>Progress tracking app</li>
+          <li>Guest passes x2/mo</li>
+        </ul>
+        <button class="s2-join">Join Pro</button>
+      </div>
+      <div class="s2-plan">
+        <div class="s2-plan-name">ELITE</div>
+        <div class="s2-plan-price">₹5,999<span>/mo</span></div>
+        <div class="s2-plan-desc">Total performance package. For athletes who want everything.</div>
+        <ul>
+          <li>All Pro features</li>
+          <li>Daily PT sessions</li>
+          <li>Sports physio access</li>
+          <li>Competition prep</li>
+          <li>Priority booking</li>
+        </ul>
+        <button class="s2-join">Go Elite</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="s2-footer">
+    <div class="s2-footer-logo">IRON<span>EDGE</span></div>
+    <p>Gurugram, Haryana · Open 5AM–11PM</p>
+    <p style="color:#1a1a1a;">© 2026 IronEdge Fitness</p>
+  </footer>
+</div>
+
+<!-- ═══ SITE 3: NEXORA SAAS ═══ -->
+<div class="demo" id="site3">
+  <nav class="s3-nav">
+    <div class="s3-logo"><span>Nexora</span></div>
+    <ul>
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Docs</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+    <a href="#" class="s3-cta-btn">Get Started Free</a>
+  </nav>
+
+  <div class="s3-hero">
+    <div class="s3-chip"><span class="s3-chip-dot"></span> Now in Public Beta</div>
+    <h1 class="s3-h1">Ship faster.<br><span class="grad">Build smarter.</span></h1>
+    <p class="s3-sub">The all-in-one dev platform that automates deployments, monitors performance, and keeps your team in sync — without the chaos.</p>
+    <div class="s3-btns">
+      <a href="#" class="s3-btn">Start for Free →</a>
+      <a href="#" class="s3-btn-ghost">Watch Demo</a>
+    </div>
+  </div>
+
+  <div class="s3-features">
+    <div class="s3-features-tag">Platform Features</div>
+    <h2>Everything your team needs.</h2>
+    <div class="s3-feat-grid">
+      <div class="s3-feat"><div class="s3-feat-icon">⚡</div><h4>One-click Deployments</h4><p>Push to git, ship to prod in seconds. Automatic rollbacks if something breaks. Zero downtime guaranteed.</p></div>
+      <div class="s3-feat"><div class="s3-feat-icon">📊</div><h4>Real-time Analytics</h4><p>Live dashboards for every service. Error rates, latency, throughput — all in one place, no setup required.</p></div>
+      <div class="s3-feat"><div class="s3-feat-icon">🔐</div><h4>Security Built-in</h4><p>Automated secret scanning, dependency audits, and SOC 2 compliant infrastructure out of the box.</p></div>
+      <div class="s3-feat"><div class="s3-feat-icon">🤝</div><h4>Team Collaboration</h4><p>Shared environments, review apps, and role-based access — built for teams that move fast and stay aligned.</p></div>
+      <div class="s3-feat"><div class="s3-feat-icon">🌍</div><h4>Global Edge Network</h4><p>Deploy to 35+ regions worldwide. Your users get sub-50ms response times no matter where they are.</p></div>
+      <div class="s3-feat"><div class="s3-feat-icon">🔗</div><h4>300+ Integrations</h4><p>GitHub, Slack, Datadog, PagerDuty, Linear, Jira — connects to everything your team already uses.</p></div>
+    </div>
+  </div>
+
+  <footer class="s3-footer">
+    <div class="s3-footer-logo"><span>Nexora</span></div>
+    <p>Built for developers who ship.</p>
+    <p style="color:#1f2937;">© 2026 Nexora Technologies</p>
+  </footer>
+</div>
+
+<!-- ═══ SITE 4: LUMIÈRE BOUTIQUE ═══ -->
+<div class="demo" id="site4">
+  <nav class="s4-nav">
+    <div class="s4-logo">Lumi<span>è</span>re</div>
+    <ul>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">New In</a></li>
+      <li><a href="#">Sale</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a href="#" class="s4-cta-btn">Shop Now</a>
+  </nav>
+
+  <div class="s4-hero">
+    <div class="s4-hero-left">
+      <div class="s4-season">Spring / Summer 2026</div>
+      <h1 class="s4-h1">Wear Your<br><em>Story.</em></h1>
+      <p class="s4-sub">Thoughtfully designed pieces for the woman who moves through the world with intention. Sustainable. Timeless. Unapologetically you.</p>
+      <div class="s4-btns">
+        <a href="#" class="s4-btn">Shop Collection</a>
+        <a href="#" class="s4-btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="s4-hero-right">
+      <div class="s4-img-main">👗</div>
+      <div class="s4-img-row">
+        <div class="s4-img-sm">👜</div>
+        <div class="s4-img-sm">💍</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="s4-collection">
+    <div class="s4-coll-tag">New Arrivals</div>
+    <h2 class="s4-coll">Spring Essentials</h2>
+    <div class="s4-coll-grid">
+      <div class="s4-product"><div class="s4-product-img">🌸</div><div class="s4-product-name">Bloom Midi Dress</div><div class="s4-product-cat">Dresses</div><div class="s4-product-price">₹4,200</div></div>
+      <div class="s4-product"><div class="s4-product-img">👜</div><div class="s4-product-name">Soft Arc Tote</div><div class="s4-product-cat">Accessories</div><div class="s4-product-price">₹3,800</div></div>
+      <div class="s4-product"><div class="s4-product-img">🧥</div><div class="s4-product-name">Linen Blazer</div><div class="s4-product-cat">Outerwear</div><div class="s4-product-price">₹5,600</div></div>
+      <div class="s4-product"><div class="s4-product-img">💍</div><div class="s4-product-name">Demi Ring Set</div><div class="s4-product-cat">Jewellery</div><div class="s4-product-price">₹1,400</div></div>
+    </div>
+  </div>
+
+  <footer class="s4-footer">
+    <div class="s4-footer-logo">Lumi<span>è</span>re</div>
+    <p>Free shipping on orders above ₹2,000</p>
+    <p>© 2026 Lumière Studio</p>
+  </footer>
+</div>
+
+<!-- ═══ SITE 5: PRESTIGE REALTY ═══ -->
+<div class="demo" id="site5">
+  <nav class="s5-nav">
+    <div class="s5-logo">Prestige <span>Realty</span></div>
+    <ul>
+      <li><a href="#">Buy</a></li>
+      <li><a href="#">Rent</a></li>
+      <li><a href="#">Sell</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a href="#" class="s5-cta-btn">Talk to an Agent</a>
+  </nav>
+
+  <div class="s5-hero">
+    <div class="s5-tag">★ Trusted by 3,000+ Families</div>
+    <h1 class="s5-h1">Find Your<br><em>Perfect</em><br>Address.</h1>
+    <p class="s5-sub">Delhi NCR's most trusted property consultants. From first-time buyers to seasoned investors — we find you the right home at the right price.</p>
+    <div class="s5-btns">
+      <a href="#" class="s5-btn">Browse Listings</a>
+      <a href="#" class="s5-btn-ghost">Free Consultation</a>
+    </div>
+    <div class="s5-stats">
+      <div><div class="s5-stat-num">3,200+</div><div class="s5-stat-label">Families Placed</div></div>
+      <div><div class="s5-stat-num">₹850Cr</div><div class="s5-stat-label">Deals Closed</div></div>
+      <div><div class="s5-stat-num">12yr</div><div class="s5-stat-label">In The Market</div></div>
+    </div>
+  </div>
+
+  <div class="s5-listings">
+    <div class="s5-list-tag">Featured Listings</div>
+    <h2>Properties You'll Love</h2>
+    <div class="s5-list-grid">
+      <div class="s5-listing">
+        <div class="s5-listing-img">🏙️</div>
+        <div class="s5-listing-body">
+          <div class="s5-listing-price">₹1.8 Cr</div>
+          <div class="s5-listing-name">Azure Heights — 3BHK</div>
+          <div class="s5-listing-loc">📍 Sector 56, Gurugram</div>
+          <div class="s5-listing-specs">
+            <div class="s5-spec"><span>3</span>BHK</div>
+            <div class="s5-spec"><span>1,450</span>sqft</div>
+            <div class="s5-spec"><span>2</span>Bath</div>
+          </div>
+        </div>
+      </div>
+      <div class="s5-listing">
+        <div class="s5-listing-img">🏡</div>
+        <div class="s5-listing-body">
+          <div class="s5-listing-price">₹3.4 Cr</div>
+          <div class="s5-listing-name">Villa Sereno — 4BHK</div>
+          <div class="s5-listing-loc">📍 DLF Phase 4, Gurugram</div>
+          <div class="s5-listing-specs">
+            <div class="s5-spec"><span>4</span>BHK</div>
+            <div class="s5-spec"><span>2,800</span>sqft</div>
+            <div class="s5-spec"><span>3</span>Bath</div>
+          </div>
+        </div>
+      </div>
+      <div class="s5-listing">
+        <div class="s5-listing-img">🏢</div>
+        <div class="s5-listing-body">
+          <div class="s5-listing-price">₹95 L</div>
+          <div class="s5-listing-name">Skyline 2BHK — Ready to Move</div>
+          <div class="s5-listing-loc">📍 Noida Sector 137</div>
+          <div class="s5-listing-specs">
+            <div class="s5-spec"><span>2</span>BHK</div>
+            <div class="s5-spec"><span>980</span>sqft</div>
+            <div class="s5-spec"><span>2</span>Bath</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="s5-footer">
+    <div class="s5-footer-logo">Prestige <span>Realty</span></div>
+    <p>Delhi · Gurugram · Noida · Faridabad</p>
+    <p style="color:#0f172a;">© 2026 Prestige Realty Group</p>
+  </footer>
+</div>
+
+<script>
+  function show(n, el) {
+    if (window.event) window.event.preventDefault();
+    document.querySelectorAll('.demo').forEach(d => d.classList.remove('active'));
+    document.querySelectorAll('#switcher a').forEach(a => a.classList.remove('active'));
+    document.getElementById('site' + n).classList.add('active');
+    if (el) el.classList.add('active');
+    document.getElementById('site' + n).scrollTop = 0;
+  }
+
+  // Auto-switch based on ?site= param (used when embedded in iframe)
+  const params = new URLSearchParams(location.search);
+  const siteParam = params.get('site');
+  if (siteParam) {
+    // Hide switcher bar FIRST
+    document.getElementById('switcher').style.display = 'none';
+    document.querySelectorAll('.demo').forEach(d => d.style.top = '0');
+    // Then activate the right site
+    const num = siteParam.replace('site', '');
+    const tabEl = document.querySelector(`[data-site="${num}"]`);
+    if (tabEl) show(num, tabEl);
+  }
+</script>
+</body>
+</html>
