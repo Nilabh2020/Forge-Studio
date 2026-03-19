@@ -1091,34 +1091,30 @@
   });
 
   // Quote form submission
-  document.getElementById("quoteForm").addEventListener("submit", function(e) {
+  document.getElementById("quoteForm").addEventListener("submit", async function(e) {
     e.preventDefault();
     const btn = document.getElementById("submitBtn");
     btn.disabled = true;
-    btn.textContent = "Opening email...";
+    btn.textContent = "Sending...";
 
-    const d = Object.fromEntries(new FormData(this));
-    const subject = encodeURIComponent(`Project Request from ${d.name}`);
-    const body = encodeURIComponent(
-`Hi Forgeworks,
-
-Name: ${d.name}
-Phone/WhatsApp: ${d.phone}
-Email: ${d.email}
-
-Project Description:
-${d.description}
-
-Budget: ${d.budget}
-Deadline: ${d.deadline}`
-    );
-
-    window.location.href = `mailto:build.forgeworks@proton.me?subject=${subject}&body=${body}`;
-
-    setTimeout(() => {
-      this.style.display = "none";
-      document.getElementById("formSuccess").style.display = "block";
-    }, 800);
+    const data = new FormData(this);
+    try {
+      const resp = await fetch("https://formspree.io/f/xzdjovae", {
+        method: "POST",
+        body: data,
+        headers: { "Accept": "application/json" }
+      });
+      if (resp.ok) {
+        this.style.display = "none";
+        document.getElementById("formSuccess").style.display = "block";
+      } else {
+        throw new Error();
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = "Send Request →";
+      alert("Something went wrong. Please try again.");
+    }
   });
 
   // Smooth nav link active state
